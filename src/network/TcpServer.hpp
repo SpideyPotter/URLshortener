@@ -1,5 +1,12 @@
 #pragma once
 
+#include <string>
+
+struct ClientConnection{
+  int fd;
+  std::string request;  
+};
+
 class TcpServer{
 
   private:
@@ -9,9 +16,14 @@ class TcpServer{
 
 
   public:
-    TcpServer(int port);
+    explicit TcpServer(int port);
 
     ~TcpServer(); // destructer
+
+    TcpServer(const TcpServer&) = delete;// copy constructor is not allowed . no two server ports can have same fd
+    TcpServer& operator = (const TcpServer&) = delete;
+    
     void start();
+    ClientConnection accept_request();
     
 };

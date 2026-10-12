@@ -2,11 +2,12 @@
 #include <iostream>
 #include <cerrno>
 #include <sys/_endian.h>
+#include <sys/_types/_socklen_t.h>
 #include <unistd.h>
 #include <cstring>
 #include <sys/socket.h>
 #include <netinet/in.h>
-
+#include <string>
 
 TcpServer::TcpServer(int port) : server_fd(-1),port(port){
   // constructor parameters delegated smoothly
@@ -54,9 +55,9 @@ void  TcpServer::setup_socket(){
 
     setup_socket();
 
-    if (server_fd == -1) {
-        return;
-    }
+  }
+
+ClientConnection  TcpServer::accept_request() {
 
     sockaddr_in client_address{};
 
@@ -76,11 +77,10 @@ void  TcpServer::setup_socket(){
             << std::strerror(errno)
             << '\n';
 
-        return;
+        return {-1,""};
     }
 
-    std::cout
-        << "Client connected\n";
+    std::cout << "Client connected\n";
 
 
     char buffer[4096];
@@ -92,16 +92,19 @@ void  TcpServer::setup_socket(){
         0
     );
 
-    if (bytes_received > 0) {
+    if (bytes_received <= 0) {
 
-        buffer[bytes_received] = '\0';
+        close(client_fd);
 
-        std::cout
-            << "Received:\n"
-            << buffer
-            << '\n';
+        return {-1,""};
     }
 
+    buffer[bytes_received] = '\0';
 
-    close(client_fd);
+    std::string request(
+        buffer,
+        bytes_received
+    );
+
+    return{client_fd,request};
 }

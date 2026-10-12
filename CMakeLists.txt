@@ -11,4 +11,5 @@ add_executable(
     src/network/TcpServer.cpp
     src/http/HttpParser.cpp
     src/http/HttpResponse.cpp
+    src/http/Router.cpp
 )
