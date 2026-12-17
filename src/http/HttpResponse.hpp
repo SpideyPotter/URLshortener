@@ -10,6 +10,7 @@ class HttpResponse{
     std::string status_text;
     std::unordered_map<std::string,std::string> headers;
     std::string body;
-    std::string serialize() const;
+    std::string serialize();
+    HttpResponse(int status_code,std::string status_text,std::unordered_map<std::string, std::string > headers,std::string body);
     
 };

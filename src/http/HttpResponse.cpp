@@ -1,6 +1,15 @@
 #include "HttpResponse.hpp"
+#include <string>
 
-std::string HttpResponse::serialize() const {
+
+    
+    HttpResponse::HttpResponse(int code,std::string text,std::unordered_map<std::string, std::string> header,std::string nbody)
+    :status_code(code),status_text(text),headers(header),body(nbody)
+    {
+        
+    }
+
+std::string HttpResponse::serialize() {
 
     std::string response;
 
@@ -9,6 +18,7 @@ std::string HttpResponse::serialize() const {
     response += " ";
     response += status_text;
     response += "\r\n";
+    headers["content-length"] = std::to_string(body.size());
 
     for (const auto& [key, value] : headers) {
 
@@ -19,6 +29,7 @@ std::string HttpResponse::serialize() const {
     }
 
     response += "\r\n";
+    
 
     response += body;
 

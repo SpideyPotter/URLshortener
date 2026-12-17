@@ -12,4 +12,5 @@ add_executable(
     src/http/HttpParser.cpp
     src/http/HttpResponse.cpp
     src/http/Router.cpp
+    src/shortner/UrlStore.cpp
 )
